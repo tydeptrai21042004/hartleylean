@@ -11,8 +11,8 @@ File `KQ6_7c` chỉ kiểm bước số học cuối; ở đây các bao đượ
 * `beta_half_one`: `0.917777 < β_{1/2,1} < 0.918230`;
 * `beta_half_two_lower`: `0.214848 < β_{1/2,2}`; `beta_three_halves_three_lower`: `0.215069 < β_{3/2,3}`.
 
-VẪN LÀ GIẢ THIẾT: các bất đẳng thức số của chứng chỉ (tính ngoài Lean, xem `numerics/`).
-CHƯA CÓ: cận trên của `β_{1/2,2}` và `β_{3/2,3}` cho chính `beta`, vì (jet:hatk) chưa được hình thức hóa.
+Ở file này các bất đẳng thức số của chứng chỉ vẫn là GIẢ THIẾT. Các bao không còn giả thiết nào nằm ở
+`KQ6_8_BoSung_bao_so_beta`; file này được giữ lại vì `KQ6_8` dùng `beta_lower_dual` và `Ln_upper_primal`.
 -/
 
 open Real Finset

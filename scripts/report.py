@@ -4,8 +4,8 @@ import csv, os, re, sys
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 os.chdir(ROOT)
-rc_build, rc_audit, rc_num = (int(v) for v in sys.argv[1:4])
-only = sys.argv[4:]
+rc_build, rc_audit = (int(v) for v in sys.argv[1:3])
+only = sys.argv[3:]
 read = lambda p: open(p, encoding="utf-8", errors="replace").read()
 
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
@@ -30,16 +30,15 @@ extra = {n: a for n, a in axioms.items() if set(filter(None, re.split(r",\s*", a
 
 with open("results/summary.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(["file", "status", "time", "theorems_reported"]); w.writerows(rows)
-passed = bad == 0 and not extra and rc_build == rc_audit == rc_num == 0
+passed = bad == 0 and not extra and rc_build == rc_audit == 0
 head = [f"Files compiled : {sum(r[1].startswith('OK') for r in rows)}/{len(rows)}",
         f"Main theorems  : {len(axioms)} reported, {len(extra)} using non-standard axioms",
         f"Audit          : {'pass' if rc_audit == 0 else 'FAIL'}",
-        f"Beta numerics  : {'pass' if rc_num == 0 else 'FAIL'}",
         f"RESULT         : {'ALL PASSED' if passed else 'FAILED - see results/build.log'}"]
 with open("results/summary.md", "w", encoding="utf-8") as f:
     f.write("```\n" + "\n".join(head) + "\n```\n\n| File | Status | Time | Main theorems |\n|---|---|---|---|\n")
     f.writelines("| " + " | ".join(r) + " |\n" for r in rows)
-for r in rows: print(f"{r[0]:<36}{r[1]:<12}{r[2]:<9}{r[3]}")
+for r in rows: print(f"{r[0]:<37}{r[1]:<12}{r[2]:<9}{r[3]}")
 for n, a in extra.items(): print("NON-STANDARD AXIOMS:", n, a)
 print("\n" + "\n".join(head))
 sys.exit(0 if passed else 1)

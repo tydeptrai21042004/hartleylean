@@ -2,7 +2,7 @@
 
 Lean 4 formalization of the results of the paper *Ứng dụng đồng cấu phức* (Hartley convolution on weighted `ℓ¹`: norm constants, spectrum, jets, regularization). Checked with Lean 4.35.0 and Mathlib v4.35.0.
 
-Mỗi kết quả của bài có một file `KQ<số>_….lean`; số trong tên file là số của kết quả. File có chữ cái sau số (`4_1b`, `6_3c`, `7_0a`…) hoặc số `_0` là phần bổ sung hoặc bổ trợ. Tổng cộng 53 file cho 34 kết quả.
+Mỗi kết quả của bài có một file `KQ<số>_….lean`; số trong tên file là số của kết quả. File có chữ cái sau số (`4_1b`, `6_3c`, `7_0a`…) hoặc số `_0` là phần bổ sung hoặc bổ trợ. Tổng cộng 66 file cho 34 kết quả.
 
 ## Chạy
 
@@ -13,7 +13,7 @@ Mỗi kết quả của bài có một file `KQ<số>_….lean`; số trong tên
     bash run_all.sh                          # tất cả
     bash run_all.sh KQ7_4_DinhLy_app_lip     # một số file và những gì chúng import
 
-Script cài Lean qua `elan`, tải Mathlib dựng sẵn, biên dịch, kiểm tiên đề và kiểm các chứng chỉ số. Kết quả nằm trong `results/`: `summary.md`, `summary.csv`, `audit.txt`, `numerics.txt`, `build.log`. Mã thoát là 0 khi mọi thứ đạt.
+Script cài Lean qua `elan`, tải Mathlib dựng sẵn, biên dịch và kiểm tiên đề. Kết quả nằm trong `results/`: `summary.md`, `summary.csv`, `audit.txt`, `build.log`. Mã thoát là 0 khi mọi thứ đạt.
 
 `lean-toolchain` và `lake-manifest.json` ghim đúng phiên bản Lean, Mathlib và các gói phụ thuộc; không chạy `lake update` nếu không muốn đổi phiên bản.
 
@@ -21,8 +21,9 @@ Script cài Lean qua `elan`, tải Mathlib dựng sẵn, biên dịch, kiểm ti
 
 - Là một dự án Lake, có ghim phiên bản; thay `chay_tat_ca.sh` (chỉ chạy trên Windows) bằng `run_all.sh`.
 - Mới, `KQ3_7b`: chứng minh `C_w` và `K_w` tồn tại. Trước đây 3.4–3.7 nhận điều này làm giả thiết.
-- Mới, `KQ6_7e`: các bao số phát biểu cho chính `beta s κ`. Trước đây `6_7c` chỉ kiểm phần số học.
-- Mới, `numerics/`: tạo và kiểm các chứng chỉ số.
+- Mới, `KQ6_8…`: các bao số của `β_{1/2,1}`, `β_{1/2,2}`, `β_{3/2,3}` chứng minh hoàn toàn trong Lean, không giả thiết số, không Arb hay Python.
+- Mới, `KQ6_8d`: `β_{3/2,3} = β_{1/2,2}`.
+- Mới, `KQ5_5b`: bất đẳng thức ngặt `|f(t)| < 2 − √2` của nhận xét 5.5.
 - Sửa chú thích lỗi thời; thay `push_neg` và các import đã lỗi thời.
 
 ## Log sạch chứng tỏ điều gì
@@ -59,6 +60,7 @@ Nhiều file mở đầu bằng các bước riêng lẻ hoặc mô hình thu g�
 | 5.3 | nik | Trích dẫn | Hai bất đẳng thức (vis) lấy từ Nikolski, không chứng minh. File này suy ra `V(δ) = ∞` khi `δ ≤ 1/2` từ cận dưới trích dẫn; file 5.4 chứng minh lại điều đó mà không cần trích dẫn |
 | 5.4 | vis:threshold | Đầy đủ | Không dùng 5.3 |
 | 5.5 | nhận xét | Một phần | Hàm thử và các đồng nhất thức số |
+| 5.5b | nhận xét, `f_c` | Đầy đủ | `fc_lt`: mọi `f` có đúng bốn hệ số môđun `1/2, b, b, c` đạt `\|f(t)\| < 2 − √2` tại một điểm `t`. Các cận dưới của [ohr] vẫn chỉ là trích dẫn |
 | 6.1 | jet:cut | Đầy đủ | Trên `A_s`. Bổ trợ `6_0` |
 | 6.2 | jet:ideals | Đầy đủ | Không dùng trích dẫn Agrafeuil |
 | 6.3 | jet:order | Đầy đủ | Bổ trợ `6_3b`–`6_3e` cho 6.4–6.7 |
@@ -67,7 +69,9 @@ Nhiều file mở đầu bằng các bước riêng lẻ hoặc mô hình thu g�
 | 6.6 | jet:rate | Đầy đủ | Bổ trợ `6_6b` cho 6.7 |
 | 6.7 | jet:hat | Đầy đủ | Cả (jet:bracket) và độ rộng. Các nhận xét sau định lý, kể cả (jet:hatk), chỉ có một phần. `6_7d`: hằng số 19/8 |
 | 6.7c | các bao số của `β`, phần số học | Có điều kiện | Chỉ là số học, không nhắc tới `beta` |
-| 6.7e | các bao số cho `beta s κ` | Có điều kiện | `beta_half_one`: `0.917777 < β_{1/2,1} < 0.918230`. `beta_half_two_lower`, `beta_three_halves_three_lower`: chỉ cận dưới. Cận trên của `β_{1/2,2}`, `β_{3/2,3}` cần (jet:hatk), chưa được hình thức hóa. Các bất đẳng thức số của chứng chỉ là giả thiết |
+| 6.7e | cầu nối tới `beta s κ` | Có điều kiện | Chứng chỉ số là giả thiết; đã được 6.8 thay thế |
+| 6.8 | các bao số của `β` | Đầy đủ | `beta_half_one_bounds`: `0.917777 < β_{1/2,1} < 0.918230`. `beta_half_two_bounds`, `beta_three_halves_three_bounds`: `0.215069 < β < 0.216383` cho cả `β_{1/2,2}` và `β_{3/2,3}`. Không giả thiết |
+| 6.8d | `β_{3/2,3} = β_{1/2,2}` | Đầy đủ | `beta_eq` |
 | 7.0 | (app:mult) | Đầy đủ | `7_0a`: sai số minimax và mô hình phổ. `7_0b`: `H`, `T_f` trên `ℓ²(ℤ)`. `7_0c`: `H_N`, `T_f` trên `ℓ²(ℤ/N)` |
 | 7.1 | app:cheb | Đầy đủ | Trên `ℓ²(ℤ)`, đa thức hệ số phức. Công thức các bước `τ_j` nêu sau mệnh đề không có |
 | 7.2 | app:optimal | Đầy đủ | `app_optimal_Z`, `app_optimal_N`; `R` là ánh xạ tùy ý |
@@ -79,6 +83,13 @@ Nhiều file mở đầu bằng các bước riêng lẻ hoặc mô hình thu g�
 
 Ở mục 7, bài đổi `ℓ²(𝕋_h)` về `ℓ²(ℤ)` bằng phép co giãn `√h`; bước này không được hình thức hóa.
 
-## Chứng chỉ số (`numerics/`)
+## Các bao số của `β` được chứng minh thế nào
 
-`verify_beta.py` kiểm các giả thiết số của `KQ6_7e`: tổng hữu hạn và phần dư bằng số học khoảng Arb (`python-flint`), cận trên theo tần số bằng FFT số thực 64 bit có cộng biên an toàn. Đây là phép kiểm số, không phải chứng minh hình thức. `make_certificates.py` tạo lại các chứng chỉ (cần `scipy`). Các script này được viết lại, không phải `cert_beta.py`, `cert_kappa2.py`, `cert_kappa3.py` nhắc trong `KQ6_7c`.
+1. Chứng chỉ (hệ số, nút, tần số) là các số nguyên ghi trong `KQ6_8f1`–`KQ6_8h`.
+2. `KQ6_8a` tính `Σ_j y_j sin(k a_j Δ)` cho cả nghìn `k` cùng lúc bằng số nguyên gói; `KQ6_8b` chứng minh phép tính đó đúng, kể cả sai số làm tròn.
+3. `KQ6_8c` chuyển từ lưới tần số sang mọi tần số thực; `KQ6_8e` nối với `beta`.
+4. Nhân Lean chạy các phép kiểm bằng `decide +kernel`; không dùng `native_decide`.
+
+Cận trên của `β_{1/2,2}` dùng nội suy tuyến tính và tổng Poisson (`AS.upper_half_two`), không cần (jet:hatk). (jet:hatk) tổng quát vẫn chưa được hình thức hóa.
+
+`tools/make_lean_certificates.py` là script đã tìm ra các chứng chỉ. Không cần chạy nó để kiểm chứng: Lean kiểm lại mọi con số.

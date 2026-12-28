@@ -19,7 +19,8 @@ rằng các công thức cận của Định lý jet:hat / (jet:hatk), với cá
 chặn chặt chẽ, cho đúng các số thập phân trong bài. Việc tính các đại lượng trung gian
 (hàng triệu giá trị sin) KHÔNG được hình thức hóa.
 
-Các định lý trong file này chỉ là số học, không nhắc tới `beta`; file `KQ6_7e` nối chúng với `beta s κ`.
+Các định lý trong file này chỉ là số học, không nhắc tới `beta`; các bao đầy đủ cho `beta s κ`, không giả thiết,
+nằm ở `KQ6_8_BoSung_bao_so_beta`.
 -/
 
 open Real
