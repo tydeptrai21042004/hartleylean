@@ -1,0 +1,13 @@
+beta_{1/2,1}  (theorem AS.beta_half_one)
+  [ok] sum z_j x_j >= 0.91777986: [0.917780909131 +/- 1.16e-13]
+  [ok] |z|_1 <= 67.60891: [67.6089007028 +/- 2.02e-12]
+  [ok] |c|_1 <= 0.917781086166278: [0.91778090913086 +/- 4.2e-18]
+  [ok] all frequencies in [0, pi/h]: 512
+  [ok] residual <= 2.0880e-12: 5.886e-16
+  [ok] max over grid |z.A| <= 1.0000013909: 1.000000002789 (margin 2.3e-07)
+beta_{1/2,2}  (theorem AS.beta_half_two_lower)
+  [ok] 0.214848 * Q < sum z_j x_j^2/2: [0.214854111461 +/- 2.80e-14], Q = 1.0000000031
+beta_{3/2,3}  (theorem AS.beta_three_halves_three_lower)
+  [ok] n = 256 and sum j z_j = 0 exactly: 256
+  [ok] 0.215069 * Q < sum z_j x_j^3/6: [0.215095416288 +/- 4.89e-13], Q = 1.0001217583
+ALL NUMERICAL CHECKS PASSED

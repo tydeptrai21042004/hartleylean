@@ -1,0 +1,76 @@
+name = "HartleyLean"
+version = "1.0.0"
+defaultTargets = ["HartleyLean"]
+
+# Các tùy chọn này giống hệt lệnh biên dịch gốc trong chay_tat_ca.sh.
+[leanOptions]
+maxSynthPendingDepth = 3
+relaxedAutoImplicit = false
+linter.unusedVariables = false
+linter.unusedSimpArgs = false
+linter.unusedSectionVars = false
+linter.deprecated = false
+
+# Ghim đúng bản phát hành Mathlib; lake-manifest.json ghim thêm mã commit.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "HartleyLean"
+roots = [
+  "KQ2_1_BoDe_JL",
+  "KQ2_2_DinhLy_bilin",
+  "KQ3_1_BoDe_normlem",
+  "KQ3_2_BoDe_sign",
+  "KQ3_3_DinhLy_odd_sharp",
+  "KQ3_4_DinhLy_odd_univ",
+  "KQ3_5_HeQua_truncate",
+  "KQ3_6_MenhDe_strict",
+  "KQ3_7_HeQua_Ceta",
+  "KQ3_7b_BoSung_ton_tai",
+  "KQ3_8_DinhLy_threshold",
+  "KQ3_9_ViDu_explicit",
+  "KQ3_9b_ViDu_explicit_K",
+  "KQ4_1_MenhDe_mix",
+  "KQ4_1b_BoSung_mix_khong_dat",
+  "KQ4_2_MenhDe_expnu",
+  "KQ4_2b_BoTro_ak",
+  "KQ4_3_DinhLy_poly",
+  "KQ4_4_HeQua_nuk_s0",
+  "KQ5_0_BoTro_l1w",
+  "KQ5_1_DinhLy_spec",
+  "KQ5_2_ViDu_resol",
+  "KQ5_3_MenhDe_nik",
+  "KQ5_4_DinhLy_vis_threshold",
+  "KQ5_5_NhanXet",
+  "KQ6_0_BoTro_As",
+  "KQ6_1_BoDe_jet_cut",
+  "KQ6_2_DinhLy_jet_ideals",
+  "KQ6_3_DinhLy_jet_order",
+  "KQ6_3b_BoTro_hang_so",
+  "KQ6_3c_BoTro_can_tren",
+  "KQ6_3d_BoTro_can_tren_chung",
+  "KQ6_3e_BoTro_gauge",
+  "KQ6_4_DinhLy_jet_sharp",
+  "KQ6_5_DinhLy_jet_fracthm",
+  "KQ6_5b_BoTro_hieu_chinh",
+  "KQ6_5c_BoSung_spline",
+  "KQ6_6_DinhLy_jet_rate",
+  "KQ6_6b_BoTro_spline_Poisson",
+  "KQ6_7_DinhLy_jet_hat",
+  "KQ6_7c_BoSung_enclosures",
+  "KQ6_7d_BoSung_const198",
+  "KQ6_7e_BoSung_beta",
+  "KQ7_0a_BoTro_mo_hinh",
+  "KQ7_0b_BoTro_l2Z",
+  "KQ7_0c_BoTro_ZN",
+  "KQ7_1_MenhDe_app_cheb",
+  "KQ7_2_DinhLy_app_optimal",
+  "KQ7_3_MenhDe_app_tik",
+  "KQ7_4_DinhLy_app_lip",
+  "KQ7_5_HeQua_app_liprest",
+  "KQ8_1_MenhDe_med_dice",
+  "KQ8_2_HeQua_net",
+]
