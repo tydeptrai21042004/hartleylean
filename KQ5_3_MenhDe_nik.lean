@@ -8,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Mệnh đề 5.3 (nik)
 
-Hai bất đẳng thức (vis) là kết quả TRÍCH DẪN (Nikolski, Định lý A) và KHÔNG được chứng minh ở đây.
+Hai bất đẳng thức (vis) được chứng minh trong `KQ5_3b_BoSung_vis` (`S5Vis.nik_full`), không cần trích dẫn.
 Phần được kiểm chứng: từ cận dưới `V(δ) ≥ (2δ-1)⁻¹` với `δ > 1/2` (đưa vào làm giả thiết) và tính
 đơn điệu của `V`, suy ra `V(δ) = +∞` với `δ ≤ 1/2`.
 -/

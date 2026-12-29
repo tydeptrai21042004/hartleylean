@@ -3,7 +3,7 @@ import KQ6_8f2_ChungChi_duoi_1
 /-!
 # Chứng chỉ cận dưới của `β_{1/2,1}`: mức lưới 6–8
 
-File do `tools/make_lean_certificates.py` sinh ra. Mọi phép kiểm chạy trong nhân Lean (`decide +kernel`).
+Chứng chỉ là các số nguyên ghi sẵn trong file. Mọi phép kiểm chạy trong nhân Lean (`decide +kernel`).
 -/
 
 set_option maxRecDepth 100000

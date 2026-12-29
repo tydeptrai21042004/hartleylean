@@ -3,7 +3,7 @@ import KQ6_8g_ChungChi_tren_1
 /-!
 # Chứng chỉ cho `β_{1/2,2}`: `0.215069 < β_{1/2,2} < 0.216383`
 
-File do `tools/make_lean_certificates.py` sinh ra. Mọi phép kiểm chạy trong nhân Lean (`decide +kernel`).
+Chứng chỉ là các số nguyên ghi sẵn trong file. Mọi phép kiểm chạy trong nhân Lean (`decide +kernel`).
 -/
 
 set_option maxRecDepth 100000

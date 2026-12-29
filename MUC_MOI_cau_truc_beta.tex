@@ -1,0 +1,75 @@
+% Mục mới. Chèn ở cuối Mục \ref{jet:sec}, ngay trước \section{Phương trình trên không gian Hilbert...},
+% để số của các định lý đã có không đổi.
+% Môi trường theorem, proof, remark và các nhãn jet:... lấy từ bài.
+% Kiểm chứng Lean: KQ6_9a, KQ6_9b, KQ6_9c, KQ6_9.
+\subsection{Cấu trúc của hằng số $\beta_{s,\kappa}$}
+\label{jet:structure}
+
+\begin{theorem}[Luật dịch bậc]\label{jet:shift}
+Với mọi $s>0$ và số nguyên $\kappa>s$, $\beta_{s+1,\kappa+1}=\beta_{s,\kappa}$, trong đó $m=\lceil s\rceil-1$ trong định nghĩa của $K_\lambda$. Do đó, khi $m<s<m+1$,
+\begin{equation}\label{jet:reduced}
+ \lim_{\varepsilon\downarrow0}\varepsilon^{s-\kappa}d_\varepsilon(f;E)
+ =\beta_{s-m,\kappa-m}\,\gamma_E(v).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Viết $K^{s,\kappa}_\lambda$ để chỉ rõ tham số. Ta có $\partial_xK^{s+1,\kappa+1}_\lambda=\pm K^{s,\kappa}_\lambda$, dấu chỉ phụ thuộc $\kappa$. Tích phân từ $0$ các tổng xấp xỉ $x^\kappa/\kappa!$ cho $\beta_{s+1,\kappa+1}\le\beta_{s,\kappa}$.
+
+Ngược lại, giả sử $\sum_ja_jK^{s+1,\kappa+1}_{\lambda_j}$ xấp xỉ đều $x^{\kappa+1}/(\kappa+1)!$ trên $I$ với $\sum_j|a_j|\le r$ và sai số $h^2$. Lấy sai phân đối xứng $D_hF(x)=(F(x+h)-F(x-h))/(2h)$. Vì
+\[
+ D_hK^{s+1,\kappa+1}_\lambda=\pm\frac{\sin\lambda h}{\lambda h}K^{s,\kappa}_\lambda+R_\lambda,
+ \qquad \deg R_\lambda<\nu:=\lceil s\rceil ,
+\]
+nên trên $|x|\le1/2-h$ có $|G+R-x^\kappa/\kappa!|\le2h$, trong đó $G$ là tổ hợp các $K^{s,\kappa}_{\lambda_j}$ có chi phí không quá $r$, còn $R$ là đa thức bậc nhỏ hơn $\nu$. Cận đều $|K^{s,\kappa}_\lambda(x)|\le(4+\nu)|x|^s$ với mọi $\lambda>0$ cho
+\[
+ |R(x)|\le\bigl(1+(4+\nu)r\bigr)|x|^s+2h\qquad(|x|\le1/4).
+\]
+Vì $\deg R\le\nu-1<s$, so sánh các hệ số trên $|x|\le\rho$ (tương đương chuẩn trên không gian hữu hạn chiều) rồi cho $h\downarrow0$, sau đó $\rho\downarrow0$, ta được $\|R\|_{C(I)}\to0$. Co biến theo $1-2h$ làm chi phí nhân với $(1-2h)^{s-\kappa}\to1$. Vậy $\beta_{s,\kappa}\le r'$ với mọi $r'>r$. Đẳng thức \eqref{jet:reduced} suy ra từ \eqref{jet:fraclim}.
+\end{proof}
+
+\begin{theorem}\label{jet:nearint}
+Cho $m\ge0$, $\kappa>m$ nguyên và $q=\kappa-m$.
+\begin{enumerate}
+\item Hàm $s\mapsto\beta_{s,\kappa}$ liên tục trên $(m,m+1)$.
+\item Nếu $q$ lẻ thì $\beta_{s,\kappa}\ge 2^{s-m}\,2^{-q}/q!$ khi $m<s\le m+1$, $s<\kappa$, và
+\[
+ \lim_{s\downarrow m}\beta_{s,\kappa}=\frac1{2^qq!}.
+\]
+\item Nếu $q$ chẵn thì $\beta_{s,\kappa}\ge 4^{s-m}\,2^{-q-1}/q!$ khi $m<s\le m+1$, $s<\kappa$, và
+\[
+ \limsup_{s\downarrow m}\beta_{s,\kappa}\le\frac q{q+1}\cdot\frac1{2^qq!}<\frac1{2^qq!}.
+\]
+\end{enumerate}
+\end{theorem}
+Số $1/(2^qq!)$ là hằng số của Định lý~\ref{jet:sharp} tại $s=m$. Như vậy khi số mũ $s$ giảm tới $m$, hằng số trước $\gamma_E(v)$ liên tục nếu $\kappa-m$ lẻ và có bước nhảy nếu $\kappa-m$ chẵn. Nguyên nhân của bước nhảy là số hạng hằng: với $s>m$, phép trừ $\mathcal R_m$ làm số hạng này không tốn chi phí, còn tại $s=m$ thì có.
+\begin{proof}
+Theo Định lý~\ref{jet:shift} chỉ cần xét $m=0$, $s=\theta\in(0,1]$. Đặt $p(x)=x^q/q!$ và $P$ như trong định nghĩa của $K_\lambda$; khi đó $K_\lambda(x)=\lambda^{-\theta}(P(\lambda x)-P(0))$.
+
+\emph{Cận dưới.} Lấy giá trị tại $x=1/2$. Với $0<\theta\le1$ và $u>0$, $|\sin u|\le u^\theta$. Nếu $q$ lẻ, $|K_\lambda(1/2)|=\lambda^{-\theta}|\sin(\lambda/2)|\le2^{-\theta}$. Nếu $q$ chẵn, $|K_\lambda(1/2)|=2\lambda^{-\theta}\sin^2(\lambda/4)\le2\cdot4^{-\theta}$.
+
+\emph{Cận trên.} Khai triển cosin của $y\mapsto p(1/2-y)$ trên $[0,1]$ và phần cùng tính chẵn lẻ với $q$ cho
+\[
+ p(x)=\sum_{n\in\mathbb Z}c_nT_nP(\pi nx)\quad(|x|\le1/2),\qquad
+ c_n=\int_0^1p(1/2-y)\cos(\pi ny)\,dy,
+\]
+với $T_n=P(\pi n/2)\in\{0,\pm1\}$.
+Tích phân từng phần hai lần, với $n\ne0$ và $n\equiv q\pmod 2$,
+\[
+ (\pi n)^2c_n=2p'(1/2)-\int_0^1p''(1/2-y)\cos(\pi ny)\,dy .
+\]
+Vì $\int_0^1|p''(1/2-y)|\,dy\le2p'(1/2)$ nên $0\le c_n\le4p'(1/2)/(\pi n)^2$. Khi $n\not\equiv q\pmod2$ thì $T_n=0$. Trừ giá trị tại $x=0$, ta có
+\[
+ \beta_{\theta,q}\le\sum_{n\ne0}|c_nT_n|(\pi|n|)^\theta\qquad(0<\theta<1).
+\]
+Khi $\theta\downarrow0$, hội tụ trị cho vế phải dần tới $\sum_{n\ne0}c_nT_n^2=p(1/2)-c_0T_0^2$. Nếu $q$ lẻ thì $T_0=0$. Nếu $q$ chẵn thì $T_0=1$ và $c_0=2^{-q}/(q+1)!$, nên giới hạn bằng $\frac q{q+1}2^{-q}/q!$.
+
+\emph{Tính liên tục.} Cố định $s_0\in(m,m+1)$. Trên một lưới hữu hạn cố định, một biểu diễn của $q(X)$ với tham số $s_0$ là biểu diễn với tham số $s$ sau khi nhân hệ số thứ $i$ với $\lambda_i^{s-s_0}$; cận trên trong \eqref{jet:hatk} vì vậy cho $\limsup_{s\to s_0}\beta_{s,\kappa}\le\beta_{s_0,\kappa}$. Ngược lại, với $s$ gần $s_0$, $\|K_\lambda\|_{C(I)}$ nhỏ đều khi $\lambda\le d$ hoặc $\lambda\ge1/d$ và $d$ nhỏ. Bỏ các tần số đó, và với $d\le\lambda\le1/d$ thay tham số $s$ bằng $s_0$ với hệ số nhân $\lambda^{s_0-s}\to1$ đều, ta được $\beta_{s_0,\kappa}\le\liminf_{s\to s_0}\beta_{s,\kappa}$.
+\end{proof}
+
+\begin{corollary}
+Với mọi $m\ge0$,
+\[
+ 0{,}917777<\beta_{m+1/2,m+1}<0{,}918230,\qquad
+ 0{,}215069<\beta_{m+1/2,m+2}<0{,}216383 .
+\]
+\end{corollary}

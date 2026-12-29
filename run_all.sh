@@ -31,5 +31,4 @@ lake env lean --run scripts/Audit.lean .lake/build/lib/lean/KQ*.olean | tee resu
 rc_audit=${PIPESTATUS[0]}
 
 step "Tổng kết"
-PY=python3; command -v python3 >/dev/null 2>&1 || PY=python   # chỉ để in bảng tổng kết
-$PY scripts/report.py "$rc_build" "$rc_audit" "$@"
+lake env lean --run scripts/Report.lean "$rc_build" "$rc_audit" "$@"

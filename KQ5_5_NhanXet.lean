@@ -12,6 +12,8 @@ import Mathlib.Tactic.Polyrith
   và `|f| > 0,5814` trên `𝕋`;
 * các đồng nhất thức chính xác cho `f_c(𝕋) < 2 − √2`:
   `δ*² = 1/4 + 2b² + c²`, `ω(δ*) = 1/2`, `2b < 1/2 ≤ 3b`.
+
+Kết luận về ngưỡng `f_c(𝕋)` nằm ở `KQ5_5c_BoSung_fc_nguong` (`S5Vis.fc_threshold`).
 -/
 
 open Complex
